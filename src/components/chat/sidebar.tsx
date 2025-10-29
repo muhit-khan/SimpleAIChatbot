@@ -48,34 +48,7 @@ export function Sidebar({
     };
 
     if (isCollapsed) {
-        return (
-            <div className="w-16 flex flex-col items-center py-4 space-y-4 border-r border-border">
-                <Button
-                    variant="ghost"
-                    size="icon"
-                    onClick={onToggleCollapse}
-                    className="text-sidebar-foreground hover:bg-accent"
-                >
-                    <Image src="/logo.png" alt="CosmicBOT" width={32} height={32} />
-                </Button>
-                <Button
-                    variant="ghost"
-                    size="icon"
-                    onClick={onNewChat}
-                    className="text-sidebar-foreground hover:bg-accent"
-                >
-                    <Plus className="h-5 w-5" />
-                </Button>
-                <Button
-                    variant="ghost"
-                    size="icon"
-                    onClick={onClearChats}
-                    className="text-sidebar-foreground hover:bg-accent"
-                >
-                    <Trash2 className="h-4 w-4" />
-                </Button>
-            </div>
-        );
+        return null;
     }
 
     return (
@@ -91,7 +64,7 @@ export function Sidebar({
                         variant="ghost"
                         size="icon"
                         onClick={onToggleCollapse}
-                        className="text-sidebar-foreground hover:bg-accent"
+                        className="text-sidebar-foreground hover:bg-accent md:hidden"
                     >
                         <ChevronLeft className="h-5 w-5" />
                     </Button>

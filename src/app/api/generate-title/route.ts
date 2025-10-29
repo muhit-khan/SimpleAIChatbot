@@ -1,6 +1,7 @@
 // This is a comment to force a rebuild.
 import { NextRequest, NextResponse } from 'next/server';
 import { createChatCompletion, ChatMessage } from '@/lib/groq';
+import Groq from 'groq-sdk';
 
 export async function POST(request: NextRequest) {
     try {
@@ -21,8 +22,8 @@ export async function POST(request: NextRequest) {
             }
         ];
 
-        const completion = await createChatCompletion(messages, 'llama-3.1-8b-instant', { maxTokens: 20 });
-        const title = completion.choices[0]?.message?.content?.trim().replace(/"/g, '') || 'New Chat';
+        const completion = await createChatCompletion(messages, 'llama-3.1-8b-instant', { maxTokens: 20, stream: false });
+        const title = (completion as Groq.Chat.ChatCompletion).choices[0]?.message?.content?.trim().replace(/"/g, '') || 'New Chat';
 
         return NextResponse.json({ title });
     } catch (error) {

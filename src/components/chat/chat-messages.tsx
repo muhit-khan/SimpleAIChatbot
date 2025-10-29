@@ -89,8 +89,8 @@ function ErrorMessage({ error, onRetry }: { error: string; onRetry?: () => void 
 function WelcomeMessage() {
     return (
         <div className="flex justify-center items-center h-full">
-            <div className="text-center space-y-4 max-w-md glassmorphism p-8 rounded-lg">
-                <div className="text-4xl">🚀</div>
+            <div className="text-center space-y-4 max-w-md glassmorphism p-8 rounded-lg flex-col justify-center items-center">
+                <Image src="/logo.png" alt="CosmicBOT" width={48} height={48} className="mx-auto" />
                 <h2 className="text-2xl font-semibold text-foreground">
                     Welcome to CosmicBOT
                 </h2>

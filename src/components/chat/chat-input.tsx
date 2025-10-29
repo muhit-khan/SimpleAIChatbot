@@ -62,7 +62,7 @@ export function ChatInput({ onSendMessage, isDisabled, isStreaming }: ChatInputP
 
     return (
         <div className="chat-input-area floating-glass">
-            <form onSubmit={handleSubmit} className="flex space-x-4 items-center">
+            <form onSubmit={handleSubmit} className="flex space-x-1 items-center">
                 <div className="flex-1">
                     <Input
                         ref={inputRef}
@@ -78,7 +78,7 @@ export function ChatInput({ onSendMessage, isDisabled, isStreaming }: ChatInputP
                         onChange={handleInputChange}
                         onKeyDown={handleKeyDown}
                         disabled={isDisabled}
-                        className="w-full bg-transparent border-none focus:ring-0 focus:outline-none text-lg"
+                        className="w-full h-full bg-transparent border-none focus:ring-0 focus:outline-none text-lg"
                         autoComplete="off"
                         autoFocus
                     />

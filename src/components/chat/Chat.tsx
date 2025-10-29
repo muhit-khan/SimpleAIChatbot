@@ -12,9 +12,10 @@ interface ChatProps {
     error: string | null;
     onSendMessage: (message: string) => void;
     onRetry?: () => void;
-    selectedModel: GroqModel;
+    selectedModel: GroqModel | null;
     availableModels: GroqModel[];
     onModelChange: (model: GroqModel) => void;
+    onToggleSidebar: () => void;
 }
 
 export function Chat({
@@ -26,7 +27,8 @@ export function Chat({
     onRetry,
     selectedModel,
     availableModels,
-    onModelChange
+    onModelChange,
+    onToggleSidebar
 }: ChatProps) {
     return (
         <div className="flex flex-col h-full">
@@ -35,6 +37,7 @@ export function Chat({
                 selectedModel={selectedModel}
                 availableModels={availableModels}
                 onModelChange={onModelChange}
+                onToggleSidebar={onToggleSidebar}
             />
 
             {/* Messages Area */}

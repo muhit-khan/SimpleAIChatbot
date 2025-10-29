@@ -1,10 +1,11 @@
-import { ChatMessage, GroqModel } from './groq';
+import type { ChatMessage, GroqModel } from './groq';
+export type { ChatMessage, GroqModel };
 
 // Extended message interface for frontend use
 export interface Message extends ChatMessage {
     id: string;
     timestamp: Date;
-    model?: GroqModel;
+    model?: GroqModel | null;
 }
 
 // Chat state interface
@@ -34,6 +35,7 @@ export interface ChatHeaderProps {
     selectedModel: GroqModel | null;
     availableModels: GroqModel[];
     onModelChange: (model: GroqModel) => void;
+    onToggleSidebar: () => void;
 }
 
 export interface ChatMessagesProps {

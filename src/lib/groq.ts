@@ -87,7 +87,7 @@ export function validateModel(model: string): string {
 // Main chat completion function with streaming support
 export async function createChatCompletion(
     messages: ChatMessage[],
-    model: GroqModel = 'llama-3.3-70b-versatile',
+    model: string = 'llama-3.3-70b-versatile',
     options: {
         stream?: boolean;
         maxTokens?: number;
@@ -149,7 +149,7 @@ export async function createChatCompletion(
 // Streaming chat completion function
 export async function createStreamingChatCompletion(
     messages: ChatMessage[],
-    model: GroqModel = 'llama-3.3-70b-versatile',
+    model: string = 'llama-3.3-70b-versatile',
     options: {
         maxTokens?: number;
         temperature?: number;

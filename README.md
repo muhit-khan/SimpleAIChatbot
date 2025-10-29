@@ -1,36 +1,93 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CosmicBOT 🚀
 
-## Getting Started
+<p align="center">
+  <img src="public/logo.png" alt="CosmicBOT Logo" width="150">
+</p>
 
-First, run the development server:
+<h3 align="center">A sleek, responsive AI chatbot powered by the Groq API, featuring a stunning glassmorphism UI.</h3>
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+<p align="center">
+  <img alt="License" src="https://img.shields.io/badge/license-MIT-blue.svg">
+  <img alt="Version" src="https://img.shields.io/badge/version-0.1.0-brightgreen.svg">
+  <img alt="Next.js" src="https://img.shields.io/badge/Next.js-16-black?logo=next.js">
+  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-5-blue?logo=typescript">
+</p>
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## ✨ Key Features
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+-   **Modern Glassmorphism UI:** A beautiful, responsive interface with a space-themed background and floating glass effects.
+-   **Dynamic Model Selection:** Fetches and displays available models directly from the Groq API.
+-   **AI-Generated Chat Titles:** Each new conversation gets a relevant, AI-generated title.
+-   **Persistent Chat History:** Conversations are saved to local storage for easy access.
+-   **Chat Management:** Export chats to CSV or delete them with a confirmation.
+-   **Responsive Design:** A seamless experience across desktop and mobile devices.
+-   **Customizable System Prompt:** Includes developer credits and a unique AI personality ("Cosmic AI").
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🛠️ Tech Stack
 
-## Learn More
+-   **Framework:** [Next.js](https://nextjs.org/)
+-   **Language:** [TypeScript](https://www.typescriptlang.org/)
+-   **AI:** [Groq API](https://groq.com/)
+-   **Styling:** [Tailwind CSS](https://tailwindcss.com/) with [shadcn/ui](https://ui.shadcn.com/)
+-   **Database:** [PostgreSQL](https://www.postgresql.org/) (for chat history, optional)
 
-To learn more about Next.js, take a look at the following resources:
+## 🚀 Getting Started
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Prerequisites
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+-   Node.js (v20 or later)
+-   npm, yarn, or pnpm
 
-## Deploy on Vercel
+### Installation & Setup
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1.  **Clone the repository:**
+    ```bash
+    git clone https://github.com/your-username/cosmic-bot.git
+    cd cosmic-bot
+    ```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+2.  **Install dependencies:**
+    ```bash
+    npm install
+    ```
+
+3.  **Set up environment variables:**
+    Create a file named `.env.local` in the root of the project and add your API keys:
+    ```env
+    # Get your Groq API key from https://console.groq.com/keys
+    GROQ_API_KEY="your-groq-api-key"
+
+    # (Optional) Add your PostgreSQL connection string for chat history
+    DATABASE_URL="your-database-url"
+    ```
+
+4.  **Initialize the database (optional):**
+    If you've set up a `DATABASE_URL`, run this command to create the necessary tables:
+    ```bash
+    npm run init-db
+    ```
+
+5.  **Run the development server:**
+    ```bash
+    npm run dev
+    ```
+
+Open [http://localhost:3000](http://localhost:3000) in your browser to see the result.
+
+## 📜 Available Scripts
+
+-   `npm run dev`: Starts the development server.
+-   `npm run build`: Creates a production-ready build.
+-   `npm run start`: Starts the production server.
+-   `npm run lint`: Lints the codebase.
+-   `npm run init-db`: Initializes the database schema.
+
+## ☁️ Deployment
+
+The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme).
+
+Check out the [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## 📄 License
+
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.

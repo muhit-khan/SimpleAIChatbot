@@ -116,7 +116,7 @@ export async function POST(request: NextRequest) {
         }
 
         // Validate model
-        let validatedModel: GroqModel;
+        let validatedModel: string;
         try {
             validatedModel = validateModel(validatedRequest.model);
         } catch (error) {

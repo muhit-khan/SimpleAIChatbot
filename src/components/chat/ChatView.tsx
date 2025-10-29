@@ -31,6 +31,19 @@ export function ChatView() {
     const [chatToDelete, setChatToDelete] = useState<string | null>(null);
 
     useEffect(() => {
+        const handleResize = () => {
+            if (window.innerWidth < 768) {
+                setIsCollapsed(true);
+            } else {
+                setIsCollapsed(false);
+            }
+        };
+        handleResize();
+        window.addEventListener('resize', handleResize);
+        return () => window.removeEventListener('resize', handleResize);
+    }, []);
+
+    useEffect(() => {
         const fetchModels = async () => {
             try {
                 const response = await fetch('/api/models');
@@ -66,7 +79,7 @@ export function ChatView() {
                 setChatHistory(restoredHistory);
             }
         } catch (error) {
-            console.warn('Failed to load chat history:', error);
+            // Silently fail on loading history error
         }
     }, []);
 
@@ -75,7 +88,7 @@ export function ChatView() {
         try {
             localStorage.setItem('chat-history', JSON.stringify(chatHistory));
         } catch (error) {
-            console.warn('Failed to save chat history:', error);
+            // Silently fail on saving history error
         }
     }, [chatHistory]);
 
@@ -249,7 +262,6 @@ export function ChatView() {
                                 }
                             } catch (e) {
                                 // Ignore JSON parsing errors for partial chunks
-                                console.warn('JSON parsing error:', e);
                             }
                         }
                     }
@@ -351,6 +363,7 @@ export function ChatView() {
                     selectedModel={selectedModel}
                     availableModels={availableModels}
                     onModelChange={setSelectedModel}
+                    onToggleSidebar={() => setIsCollapsed(!isCollapsed)}
                 />
             </div>
             <ConfirmationDialog

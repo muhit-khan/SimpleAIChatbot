@@ -1,7 +1,7 @@
 'use client';
 
-import { ChatHeaderProps } from '@/lib/types';
-import { GROQ_MODELS } from '@/lib/groq';
+import { Menu } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 import {
     Select,
     SelectContent,
@@ -19,7 +19,7 @@ const MODEL_DISPLAY_NAMES: Record<string, string> = {
     'gemma2-9b-it': 'Gemma 2 9B',
 };
 
-export function ChatHeader({ selectedModel, availableModels, onModelChange }: ChatHeaderProps) {
+export function ChatHeader({ selectedModel, availableModels, onModelChange, onToggleSidebar }: ChatHeaderProps) {
     // Handle model selection change
     const handleModelChange = (value: string) => {
         // Validate that the selected model is in our available models
@@ -37,10 +37,18 @@ export function ChatHeader({ selectedModel, availableModels, onModelChange }: Ch
 
     return (
         <div className="chat-header px-4 py-3">
-            <div className="flex items-center justify-end">
+            <div className="flex items-center justify-between">
+                <Button
+                    variant="ghost"
+                    size="icon"
+                    onClick={onToggleSidebar}
+                    className="md:hidden px-3"
+                >
+                    <Menu className="h-6 w-6" />
+                </Button>
                 {/* Model Selector */}
                 <div className="flex items-center space-x-3">
-                    <div className="text-sm text-muted-foreground">
+                    <div className="sm:text-xs sm:ml-2 ml-0 text-sm text-muted-foreground">
                         Model Powered by Groq AI:
                     </div>
                     <Select
