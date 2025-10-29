@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --radius: 0.75rem;
+  /* Glassmorphism theme */
+  --background: #000000;
+  --foreground: #ffffff;
+  --card: rgba(255, 255, 255, 0.05);
+  --card-foreground: #ffffff;
+  --popover: rgba(10, 10, 10, 0.7);
+  --popover-foreground: #ffffff;
+  --primary: #8a2be2;
+  --primary-foreground: #ffffff;
+  --secondary: #333333;
+  --secondary-foreground: #ffffff;
+  --muted: rgba(255, 255, 255, 0.1);
+  --muted-foreground: #a0a0a0;
+  --accent: rgba(255, 255, 255, 0.15);
+  --accent-foreground: #ffffff;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: rgba(255, 255, 255, 0.1);
+  --input: rgba(255, 255, 255, 0.05);
+  --ring: #8a2be2;
+  --sidebar-foreground: #ffffff;
+}
+
+body {
+  background-image: url('https://source.unsplash.com/random/1920x1080?dark-galaxy');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+.main-container {
+  background: rgba(10, 10, 10, 0.5);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius);
+  height: calc(100vh - 40px);
+  margin: 20px;
+  display: flex;
+  overflow: hidden;
+}
+
+.sidebar {
+  width: 260px;
+  color: var(--sidebar-foreground);
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--border);
+}
+
+.chat-header, .sidebar-header {
+  border-bottom: 1px solid var(--border);
+}
+
+.floating-glass {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+
+.message-bubble-user {
+  background: var(--primary);
+}
+
+.message-bubble-assistant {
+  background: var(--muted);
+}
+
+.chat-input-area {
+  padding: 1rem;
+  border-radius: var(--radius);
+  margin: 1rem;
+}
+
+@layer base {
+
+  * {
+
+    @apply border-border;
+
+  }
+
+
+
+  body {
+
+    @apply bg-background text-foreground;
+
+  }
+
+}
+
+
+
